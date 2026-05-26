@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NutriSport.id - Professional Athlete Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #4f46e5; 
+            --bg-body: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+        }
+
+        .dark-mode {
+            --bg-body: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+        }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            min-height: 100vh; 
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+        
+        .page { 
+            display: none; 
+            padding: 16px; 
+            padding-bottom: 120px; 
+            flex-direction: column; 
+            align-items: center; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .page.active { display: flex; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .glass-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(10px); 
+            border-radius: 2rem; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 550px; 
+            padding: 1.75rem; 
+            box-sizing: border-box;
+        }
+        .input-bubbly { border-radius: 1rem; border: 2px solid #e2e8f0; background: white; padding: 0.75rem; width: 100%; font-weight: 600; color: #1e293b; }
+        .btn-main { background: var(--primary); color: white; padding: 1rem; border-radius: 1.2rem; font-weight: 700; width: 100%; box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3); }
+        
+        .bottom-nav { 
+            position: fixed; 
+            bottom: 20px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(15px); 
+            border-radius: 2rem; 
+            border: 1px solid rgba(255,255,255,0.2); 
+            padding: 0.75rem; 
+            display: flex; 
+            gap: 0.5rem; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            z-index: 100; 
+            width: 92%; 
+            max-width: 480px; 
+            justify-content: space-around; 
+            padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        }
+        .dark-mode .bottom-nav { background: rgba(30, 41, 59, 0.8); }
+        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; font-weight: 700; color: #94a3b8; transition: 0.2s; background: none; border: none; cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item span { font-size: 1.3rem; margin-bottom: 2px; }
+
+        .theme-toggle { position: absolute; top: 20px; right: 20px; background: var(--card-bg); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 101; }
+        
+        .input-label-text { font-size: 10px; font-weight: 800; color: #64748b; margin-left: 8px; margin-bottom: 4px; display: block; text-transform: uppercase; }
+
+        @media (min-width: 1024px) {
+            .page { padding-top: 40px; }
+            .glass-card { max-width: 600px; padding: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+
+    <nav class="bottom-nav">
+        <button onclick="showPage('page-home')" class="nav-item active" id="btn-home"><span>🏠</span>Home</button>
+        <button onclick="showPage('page-imt')" class="nav-item" id="btn-imt"><span>⚖️</span>Status</button>
+        <button onclick="showPage('page-nutrisi')" class="nav-item" id="btn-nutrisi"><span>🥗</span>Nutrisi</button>
+        <button onclick="showPage('page-latihan')" class="nav-item" id="btn-latihan"><span>⚡</span>Latihan</button>
+        <button onclick="showPage('page-laporan')" class="nav-item" id="btn-laporan"><span>📋</span>Laporan</button>
+    </nav>
+
+    <section id="page-home" class="page active">
+        <div class="mt-10 text-center mb-10">
+            <div class="bg-indigo-600 text-white inline-block px-4 py-1 rounded-full text-xs font-bold mb-2 uppercase tracking-widest">Athlete Monitoring System</div>
+            <h1 class="text-4xl font-black">Nutri<span class="text-indigo-600">Sport</span>.id</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 font-medium">Navigasi instan tersedia di bar bawah</p>
+        </div>
+        <div class="glass-card text-center">
+            <h2 class="font-bold mb-2">Selamat Datang, Atlet!</h2>
+            <p class="text-sm opacity-70">Gunakan menu di bawah untuk berpindah fitur secara cepat dan efisien.</p>
+        </div>
+    </section>
+
+    <section id="page-imt" class="page">
+        <div class="w-full max-w-[500px]">
+            <div class="glass-card">
+                <h2 class="text-xl font-bold mb-6 text-center">Analisis Komposisi Tubuh</h2>
+                <div class="space-y-4 mb-4 text-slate-800">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><span class="input-label-text dark:text-slate-300">Usia (Tahun)</span><input type="number" id="age_imt" class="input-bubbly" placeholder="Contoh: 25"></div>
+                        <div><span class="input-label-text dark:text-slate-300">Jenis Kelamin</span><select id="sex_imt" class="input-bubbly"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><span class="input-label-text dark:text-slate-300">Berat (Kg)</span><input type="number" id="w_imt" class="input-bubbly" placeholder="0"></div>
+                        <div><span class="input-label-text dark:text-slate-300">Tinggi (Cm)</span><input type="number" id="h_imt" class="input-bubbly" placeholder="0"></div>
+                    </div>
+                </div>
+                <button onclick="calculateIMT()" class="btn-main">Cek Status & Ideal</button>
+                <div id="res_imt" class="hidden mt-6 pt-6 border-t border-dashed border-slate-200">
+                    <div class="flex justify-between items-end mb-4">
+                        <div><p class="text-[10px] font-bold text-slate-400 uppercase">BMI Anda</p><h3 id="v_bmi" class="text-3xl font-black text-indigo-600">0</h3></div>
+                        <div class="text-right"><span id="v_status" class="font-bold text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">--</span></div>
+                    </div>
+                    <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-2xl">
+                        <div class="flex justify-between">
+                            <div class="text-center"><p class="text-[10px] uppercase">Min Ideal</p><p id="v_min" class="font-bold text-emerald-500">--</p></div>
+                            <div class="text-center"><p class="text-[10px] uppercase">Max Ideal</p><p id="v_max" class="font-bold text-emerald-500">--</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-nutrisi" class="page">
+        <div class="w-full max-w-[500px]">
+            <div class="glass-card text-slate-800">
+                <h2 class="text-xl font-bold mb-4 text-center dark:text-white">Target Nutrisi Harian</h2>
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><span class="input-label-text dark:text-slate-300">Usia (Tahun)</span><input type="number" id="nut_age" class="input-bubbly" placeholder="Contoh: 20"></div>
+                        <div><span class="input-label-text dark:text-slate-300">Jenis Kelamin</span><select id="nut_sex" class="input-bubbly"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><span class="input-label-text dark:text-slate-300">Berat Badan (Kg)</span><input type="number" id="nut_w" class="input-bubbly" placeholder="0"></div>
+                        <div><span class="input-label-text dark:text-slate-300">Tinggi Badan (Cm)</span><input type="number" id="nut_h" class="input-bubbly" placeholder="0"></div>
+                    </div>
+                    <div>
+                        <span class="input-label-text dark:text-slate-300">Aktivitas Harian</span>
+                        <select id="nut_act" class="input-bubbly">
+                            <option value="1.2">Istirahat Total</option>
+                            <option value="1.4">Ringan : Kantoran</option>
+                            <option value="1.6">Sedang : Aktif</option>
+                            <option value="1.8">Berat : Fisik</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><span class="input-label-text dark:text-slate-300">Kategori Olahraga</span><select id="nut_cabor_calc" class="input-bubbly"><option value="power">Power</option><option value="endurance">Endurance</option><option value="sprint">Sprint</option><option value="permainan">Permainan</option></select></div>
+                        <div><span class="input-label-text dark:text-slate-300">Latihan (Menit/Hari)</span><input type="number" id="nut_dur" class="input-bubbly" placeholder="0"></div>
+                    </div>
+                </div>
+                <button onclick="calculateNutri()" class="btn-main mt-4">Hitung Target Nutrisi</button>
+
+                <div id="res_nutri" class="hidden mt-6 space-y-4">
+                    <div class="bg-indigo-600 text-white p-5 rounded-[1.5rem] text-center shadow-lg">
+                        <p class="text-[10px] font-bold uppercase opacity-80 tracking-widest">Kebutuhan Kalori</p>
+                        <h3 id="v_kcal" class="text-3xl font-black my-1">0</h3>
+                        <p class="text-[10px] italic">Kkal / Hari</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-white p-3 rounded-xl border text-center"><p class="text-[9px] font-bold text-slate-400">KARBO</p><p id="v_kh" class="text-xs font-bold text-indigo-600">0g</p></div>
+                        <div class="bg-white p-3 rounded-xl border text-center"><p class="text-[9px] font-bold text-slate-400">PROT</p><p id="v_prot" class="text-xs font-bold text-emerald-600">0g</p></div>
+                        <div class="bg-white p-3 rounded-xl border text-center"><p class="text-[9px] font-bold text-slate-400">LEMAK</p><p id="v_fat" class="text-xs font-bold text-orange-600">0g</p></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 flex items-center justify-between px-4"><span class="text-xs font-bold text-blue-600">💧 AIR</span><span id="v_water" class="text-xs font-black text-blue-800">0 L</span></div>
+                        <div class="bg-green-50 p-3 rounded-xl border border-green-100 flex items-center justify-between px-4"><span class="text-xs font-bold text-green-600">🌾 SERAT</span><span id="v_fiber" class="text-xs font-black text-green-800">0 g</span></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-dashed border-slate-300">
+                        <h4 class="text-xs font-bold text-slate-400 mb-3 text-center">POLA MAKAN HARIAN</h4>
+                        <div class="space-y-2" id="meal_plan"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-latihan" class="page">
+        <div class="w-full max-w-[500px]">
+            <div class="glass-card">
+                <h2 class="text-xl font-bold mb-4">Training Roadmap</h2>
+                <div class="space-y-4 mb-6">
+                    <div class="grid grid-cols-2 gap-3 text-slate-800">
+                        <div>
+                            <span class="input-label-text dark:text-slate-300">Kategori Latihan</span>
+                            <select id="road_cabor" class="input-bubbly text-xs" onchange="updateWorkoutUI()">
+                                <option value="power">Power</option>
+                                <option value="endurance">Endurance</option>
+                                <option value="sprint">Sprint</option>
+                                <option value="permainan">Permainan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span class="input-label-text dark:text-slate-300">Total Durasi (Menit)</span>
+                            <input type="number" id="road_dur" class="input-bubbly text-xs" value="60" oninput="updateWorkoutUI()">
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="tab_pro" onclick="setWorkoutMode('pro')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">PRO/GYM</button>
+                        <button id="tab_home" onclick="setWorkoutMode('home')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-400">RUMAH</button>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 relative border-l-2 border-slate-200 ml-4 pl-8">
+                    
+                    <div class="relative">
+                        <span class="absolute -left-[43px] top-0 w-7 h-7 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[11px] font-black shadow-md">1</span>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Warm-up</h4>
+                            <span class="text-[10px] bg-indigo-50 text-indigo-600 font-bold px-2 py-0.5 rounded-full"><span class="warm_time">10</span> m</span>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <p class="text-xs font-bold text-slate-400 uppercase text-[9px] mb-1">Jenis Latihan</p>
+                            <p id="ex_warm" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Stretching Dinamis & Mobilisasi Sendi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <span class="absolute -left-[43px] top-0 w-7 h-7 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[11px] font-black shadow-md">2</span>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Latihan Inti</h4>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-600 font-bold px-2 py-0.5 rounded-full"><span class="core_time">40</span> m</span>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 shadow-sm space-y-3">
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase text-[9px] mb-1">Menu Latihan Inti</p>
+                                <div id="ex_core_list" class="text-sm font-bold text-slate-700 dark:text-slate-200 space-y-2">
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <span class="absolute -left-[43px] top-0 w-7 h-7 bg-orange-500 text-white rounded-full flex items-center justify-center text-[11px] font-black shadow-md">3</span>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="text-xs font-bold text-orange-600 uppercase tracking-wider">Cool Down</h4>
+                            <span class="text-[10px] bg-orange-50 text-orange-600 font-bold px-2 py-0.5 rounded-full"><span class="cool_time">10</span> m</span>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <p class="text-xs font-bold text-slate-400 uppercase text-[9px] mb-1">Jenis Latihan</p>
+                            <p id="ex_cool" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Stretching Statis & Pernapasan Reguler</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-laporan" class="page">
+        <div class="w-full max-w-[500px]">
+            <div class="glass-card">
+                <h2 class="text-xl font-bold mb-6 text-center">Ringkasan Performa</h2>
+                <div id="laporan_content" class="space-y-4">
+                    <div class="p-4 bg-slate-100 dark:bg-slate-700 rounded-2xl border border-slate-200">
+                        <p class="text-[10px] font-bold uppercase opacity-50">Kondisi Fisik</p>
+                        <div class="flex justify-between items-center mt-1"><span class="font-bold">BMI: <span id="rep_bmi">--</span></span><span id="rep_status" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">--</span></div>
+                    </div>
+                    <div class="p-4 bg-indigo-50 dark:bg-indigo-900 rounded-2xl border border-indigo-100">
+                        <p class="text-[10px] font-bold uppercase opacity-50">Target Nutrisi</p>
+                        <h4 class="text-lg font-black text-indigo-700 dark:text-indigo-200"><span id="rep_kcal">--</span> Kkal/Hari</h4>
+                    </div>
+                    <div class="p-4 bg-orange-50 dark:bg-orange-900 rounded-2xl border border-orange-100">
+                        <p class="text-[10px] font-bold uppercase opacity-50">Cabor</p>
+                        <p class="text-sm font-bold text-orange-700 dark:text-orange-200 uppercase" id="rep_cabor">--</p>
+                    </div>
+                </div>
+                <button onclick="window.print()" class="btn-main mt-6 bg-slate-800">Cetak PDF</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let reportData = { bmi: '--', status: '--', kcal: '--', cabor: '--', dur: '--' };
+        let currentMode = 'pro';
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            const navId = id.replace('page-', 'btn-');
+            document.getElementById(navId).classList.add('active');
+
+            window.scrollTo(0,0);
+            if(id === 'page-laporan') updateReportDisplay();
+        }
+
+        function calculateIMT() {
+            const age = parseInt(document.getElementById('age_imt').value) || 0;
+            const sex = document.getElementById('sex_imt').value;
+            const w = parseFloat(document.getElementById('w_imt').value);
+            const h = parseFloat(document.getElementById('h_imt').value) / 100;
+
+            if (!age || !w || !h) return alert("Lengkapi data usia, berat, dan tinggi!");
+
+            const bmi = (w / (h * h)).toFixed(1);
+            let status = "";
+            let minIdeal = 0;
+            let maxIdeal = 0;
+
+            if (age < 20) {
+                if (bmi < 15.0) status = "Kekurangan";
+                else if (bmi < 22.0) status = "Ideal (Persentil Sesuai Usia)";
+                else if (bmi < 26.0) status = "Kelebihan";
+                else status = "Obesitas";
+
+                minIdeal = (15.0 * (h * h)).toFixed(1);
+                maxIdeal = (21.9 * (h * h)).toFixed(1);
+            } 
+            else if (age > 60) {
+                if (bmi < 22.0) status = "Kekurangan (Resiko Sarkopenia)";
+                else if (bmi <= 27.0) status = "Ideal (Standar Lansia)";
+                else status = "Kelebihan";
+
+                minIdeal = (22.0 * (h * h)).toFixed(1);
+                maxIdeal = (27.0 * (h * h)).toFixed(1);
+            } 
+            else {
+                if (bmi < 18.5) status = "Kekurangan";
+                else if (bmi < 23.0) status = "Ideal";
+                else if (bmi < 25.0) status = "Kelebihan";
+                else status = "Obesitas";
+
+                const hCm = h * 100;
+                const baseBroca = hCm - 100;
+                if (sex === 'L') {
+                    const brocaVal = baseBroca - (baseBroca * 0.10);
+                    minIdeal = (brocaVal - 2).toFixed(1);
+                    maxIdeal = (brocaVal + 2).toFixed(1);
+                } else {
+                    const brocaVal = baseBroca - (baseBroca * 0.15);
+                    minIdeal = (brocaVal - 2).toFixed(1);
+                    maxIdeal = (brocaVal + 2).toFixed(1);
+                }
+            }
+
+            document.getElementById('v_bmi').innerText = bmi;
+            document.getElementById('v_status').innerText = status;
+            document.getElementById('v_min').innerText = minIdeal + " Kg";
+            document.getElementById('v_max').innerText = maxIdeal + " Kg";
+            document.getElementById('res_imt').classList.remove('hidden');
+            
+            reportData.bmi = bmi; 
+            reportData.status = status;
+        }
+
+        function calculateNutri() {
+            const age = parseInt(document.getElementById('nut_age').value) || 0;
+            const w = parseFloat(document.getElementById('nut_w').value) || 0;
+            const h = parseFloat(document.getElementById('nut_h').value) || 0;
+            const act = parseFloat(document.getElementById('nut_act').value);
+            const cabor = document.getElementById('nut_cabor_calc').value;
+            const dur = parseFloat(document.getElementById('nut_dur').value) || 0;
+
+            if (!age || !w || !h) return alert("Lengkapi data!");
+
+            let bmr = (10 * w) + (6.25 * h) - (5 * age) + (document.getElementById('nut_sex').value === 'L' ? 5 : -161);
+            const factorLatihan = { power: 0.12, endurance: 0.13, sprint: 0.15, permainan: 0.11 };
+            const kcal = Math.round((bmr * 1.1 * act) + (factorLatihan[cabor] * w * dur));
+
+            document.getElementById('v_kcal').innerText = kcal;
+            document.getElementById('v_kh').innerText = Math.round(kcal * 0.55 / 4) + 'g';
+            document.getElementById('v_prot').innerText = Math.round(kcal * 0.15 / 4) + 'g';
+            document.getElementById('v_fat').innerText = Math.round(kcal * 0.30 / 9) + 'g';
+            document.getElementById('v_fiber').innerText = Math.round((kcal / 1000) * 14) + ' g';
+            document.getElementById('v_water').innerText = ((w * 35 / 1000) + (dur/60 * 0.7)).toFixed(1) + ' L';
+            
+            const mealDiv = document.getElementById('meal_plan');
+            mealDiv.innerHTML = "";
+            const meals = ["Sarapan (25%)", "Snack (10%)", "Siang (30%)", "Snack (10%)", "Malam (25%)"];
+            const percents = [0.25, 0.10, 0.30, 0.10, 0.25];
+            meals.forEach((name, i) => {
+                mealDiv.innerHTML += `<div class="flex justify-between text-[11px] font-bold text-slate-600"><span>${name}</span><span>${Math.round(kcal * percents[i])} Kkal</span></div>`;
+            });
+            document.getElementById('res_nutri').classList.remove('hidden');
+            reportData.kcal = kcal;
+        }
+
+        // Variasi Latihan Disesuaikan Dengan Format Desain Baru
+        const workoutVariations = {
+            power: { pro: ["Back Squat: 4x8", "Bench Press: 4x10", "Deadlift: 3x5"], home: ["Pistol Squats: 3x10", "Decline Pushups: 4x15"] },
+            endurance: { pro: ["Interval Run: 5x800m", "Tempo Run: 20 Menit"], home: ["Burpees: 4x1 Menit", "Jump Rope: 5x3 Menit"] },
+            sprint: { pro: ["Accel Drills: 10x30m", "Sled Pulls: 6x20m"], home: ["Tuck Jumps: 4x10", "Wall Sprints: 5x30s"] },
+            permainan: { pro: ["Agility Ladder: 10 Var", "Shuttle Run: 8x20m"], home: ["Lateral Bounds: 4x12", "Shadow Play: 15 Menit"] }
+        };
+
+        function setWorkoutMode(mode) {
+            currentMode = mode;
+            document.getElementById('tab_pro').className = mode === 'pro' ? "flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white" : "flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-400";
+            document.getElementById('tab_home').className = mode === 'home' ? "flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white" : "flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-400";
+            updateWorkoutUI();
+        }
+
+        function updateWorkoutUI() {
+            const cabor = document.getElementById('road_cabor').value;
+            const dur = parseInt(document.getElementById('road_dur').value) || 60;
+            const warm = Math.round(dur * 0.15), cool = Math.round(dur * 0.15), core = dur - warm - cool;
+            
+            document.querySelectorAll('.warm_time').forEach(el => el.innerText = warm);
+            document.querySelectorAll('.core_time').forEach(el => el.innerText = core);
+            document.querySelectorAll('.cool_time').forEach(el => el.innerText = cool);
+            
+            const list = document.getElementById('ex_core_list');
+            list.innerHTML = "";
+            workoutVariations[cabor][currentMode].forEach(ex => {
+                list.innerHTML += `<p class="flex items-start gap-2 border-b border-indigo-50 dark:border-slate-700 pb-1 text-xs"><span class="text-indigo-500">⚡</span> ${ex}</p>`;
+            });
+            reportData.cabor = cabor; reportData.dur = dur;
+        }
+
+        function updateReportDisplay() {
+            document.getElementById('rep_bmi').innerText = reportData.bmi;
+            document.getElementById('rep_status').innerText = reportData.status;
+            document.getElementById('rep_kcal').innerText = reportData.kcal;
+            document.getElementById('rep_cabor').innerText = reportData.cabor;
+        }
+        
+        updateWorkoutUI();
+    </script>
+</body>
+</html>
